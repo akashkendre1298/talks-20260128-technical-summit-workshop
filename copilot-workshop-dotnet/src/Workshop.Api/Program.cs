@@ -1,5 +1,8 @@
 using Microsoft.OpenApi.Models;
 using Workshop.Api.Data;
+using Workshop.Api.Repositories;
+using Workshop.Api.Services;
+using Workshop.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,11 +15,15 @@ builder.Services.AddSwaggerGen(c =>
 
 // Deliberately simplistic DI: store is singleton and mutable (refactoring target).
 builder.Services.AddSingleton<FakeOrderStore>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.MapControllers();
 

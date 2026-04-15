@@ -7,6 +7,7 @@ public class CreateOrderRequest
 {
     public string? Email { get; set; }
     public string? currency { get; set; } // intentionally lower-case
+    public string? DiscountCode { get; set; }
     public List<CreateOrderItemRequest>? Items { get; set; }
 }
 

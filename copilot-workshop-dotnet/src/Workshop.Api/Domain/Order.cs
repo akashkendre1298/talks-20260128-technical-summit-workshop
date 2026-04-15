@@ -8,6 +8,8 @@ public class Order
     public string Currency { get; set; } = "EUR";
     public OrderStatus Status { get; set; } = OrderStatus.Created;
     public DateTimeOffset CreatedUtc { get; set; } = DateTimeOffset.UtcNow;
+    public decimal DiscountAmount { get; set; }
+    public string? AppliedDiscountCode { get; set; }
 
     public List<OrderItem> Items { get; set; } = new();
 }
